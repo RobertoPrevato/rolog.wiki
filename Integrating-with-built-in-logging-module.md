@@ -1,4 +1,4 @@
-Although `rolog` is providing interfaces and methods to log in asynchronous way, it can be easily integrated with existing solutions using synchronous code, if desired. It can be used, for example, to log certain messages to file system using the built-in `logging` module, while also integrating with external web api such as `Azure Application Insights` or `Datadog` to log certain records asynchronously.
+Although `rolog` is providing interfaces and methods to log in asynchronous way, it can be easily integrated with existing solutions using synchronous code, if desired. It can be used, for example, to log certain messages to file system using the built-in `logging` module, while also integrating with external web api such as `Azure Application Insights` REST api or `Datadog`, to log certain records using `asyncio`.
 
 This example shows how to use `rolog` together with `logging` module, to configure a log target that writes records to a file on file system.
 
