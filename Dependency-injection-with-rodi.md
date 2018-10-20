@@ -1,4 +1,4 @@
-[`rodi`](https://github.com/RobertoPrevato/rodi) is an implementation of dependency injection for Python. `rolog` can be integrated with `rodi`, to inject instances of `Logger` with name/category matching the full qualified name of the activated class name.
+[`rodi`](https://github.com/RobertoPrevato/rodi) is an implementation of dependency injection for Python. `rolog` can be integrated with `rodi`, to inject instances of `Logger` with name/category matching the full qualified name of the activated class name. This is convenient to obtain loggers with appropriate categories, having them injected automatically when needed inside constructors.
 
 Example:
 ```python
