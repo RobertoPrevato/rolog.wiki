@@ -8,6 +8,7 @@ import logging
 from rolog import LogLevel, LoggerFactory, LogRecord
 from rolog.targets import DynamicBuiltInLoggingTarget
 
+
 def get_builtin_sync_logger(name):
     sync_logger = logging.getLogger(name)
     sync_logger.setLevel(logging.DEBUG)
