@@ -46,5 +46,3 @@ async def example():
 
 loop.run_until_complete(example())
 ```
-
-## WIP
