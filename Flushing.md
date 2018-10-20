@@ -1,5 +1,6 @@
 `rolog` has built-in support for log targets that flush messages in groups, for example, this is necessary to optimize the number of web requests when sending log records to a web api, or enabling bulk-inserts inside a database, instead of contacting external services for each log record.
-`FlushLogTarget` is an abstract class, derived from `LogTarget`, but it exposes a different abstract method that instead of delivering a single log record to a destination, delivers a group of records, configured by `max_size` constructor parameter.
+
+`FlushLogTarget` is an abstract class, derived from `LogTarget`, implementing methods to handle groups of records and errors in case of failures.
 
 Below is an example of flush target class that sends log records to some web api, in groups of `500`:
 
@@ -21,7 +22,7 @@ class SomeLogApiFlushLogTarget(FlushLogTarget):
         pass
 ```
 
-Flush targets handle retries with configurable and progressive delays, when logging a group of records fails.
+When logging a group of records fails, flush targets handle retries with configurable and progressive delays.
 By default, in case of failure a flush target tries to log records __3 times__, using a progressive delay of __0.6 seconds * attempt number__,
 finally falling back to a configurable fallback target if logging always failed. Warning messages are issued, using built-in
 [`Warnings`](https://docs.python.org/3.1/library/warnings.html) module to notify of these failures.
