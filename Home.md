@@ -1,4 +1,4 @@
-# Welcome to rolog's Wiki
+# Welcome to rolog project's Wiki
 
 * [Introduction](https://github.com/RobertoPrevato/rolog/wiki/Introduction)
 * [Classes and log levels](https://github.com/RobertoPrevato/rolog/wiki/Classes-and-log-levels)
