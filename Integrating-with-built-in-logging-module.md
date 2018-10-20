@@ -45,3 +45,13 @@ async def example():
 loop = asyncio.get_event_loop()
 loop.run_until_complete(example())
 ```
+
+An example of log output produced by code above is:
+```
+2018-10-21 00:21:07,648 - __main__ - INFO - Lorem ipsum dolor sit amet
+2018-10-21 00:21:07,648 - __main__ - ERROR - Oh, no!
+Traceback (most recent call last):
+  File "rologtest2.py", line 28, in example
+    1 / 0
+ZeroDivisionError: division by zero
+```
