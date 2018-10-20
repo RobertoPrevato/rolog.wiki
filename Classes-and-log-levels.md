@@ -1,5 +1,3 @@
-## Classes and log levels
-
 ![Classes](https://raw.githubusercontent.com/RobertoPrevato/rolog/master/documentation/classes.png "Classes")
 
 |         Class          |                                               Description                                                |
