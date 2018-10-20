@@ -10,6 +10,9 @@
 | **ExceptionLogRecord** | log record created by loggers, including exception information                                           |
 | **FlushLogTarget**     | abstract class, derived of `LogTarget`, handling records in groups, storing them in memory               |
 
+### Basic use
+As with the built-in `logging` module, `Logger` class is not meant to be instantiated directly, but rather obtained using a configured `LoggerFactory`.
+
 Example:
 
 ```python
@@ -44,5 +47,4 @@ async def example():
 loop.run_until_complete(example())
 ```
 
-### Basic use
-As with the built-in `logging` module, `Logger` class is not meant to be instantiated directly, but rather obtained using a configured `LoggerFactory`.
+## WIP
