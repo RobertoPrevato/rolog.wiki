@@ -1,4 +1,4 @@
-# Async friendly logging classes for Python 3
+# Welcome to rolog's Wiki
 
 * [Introduction](https://github.com/RobertoPrevato/rolog/wiki/Introduction)
 * [Classes and log levels](https://github.com/RobertoPrevato/rolog/wiki/Classes-and-log-levels)
