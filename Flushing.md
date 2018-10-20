@@ -24,8 +24,8 @@ class SomeLogApiFlushLogTarget(FlushLogTarget):
 
 When logging a group of records fails, flush targets handle retries with configurable and progressive delays.
 By default, in case of failure a flush target tries to log records __3 times__, using a progressive delay of __0.6 seconds * attempt number__,
-finally falling back to a configurable fallback target if logging always failed. Warning messages are issued, using built-in
-[`Warnings`](https://docs.python.org/3.1/library/warnings.html) module to notify of these failures.
+finally falling back to a configurable target if logging always failed. Warning messages are issued, using built-in
+[`Warnings`](https://docs.python.org/3.1/library/warnings.html) module to notify of these failures. For example, it is possible to configure a `FlushLogTarget` to store log records on the local file system, as a last resort when sending logs to an intended endpoint fails repeatedly.
 
 These parameters are configurable using constructor parameters `fallback_target`, `max_size`, `retry_delay`, `progressive_delay`.
 
