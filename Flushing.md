@@ -9,7 +9,7 @@ from typing import List
 from rolog import FlushLogTarget, LogRecord
 
 
-class SomeLogApiFlushLogTarget(FlushLogTarget):
+class SomeApiLogTarget(FlushLogTarget):
 
     def __init__(self, http_client):
         super().__init__()
