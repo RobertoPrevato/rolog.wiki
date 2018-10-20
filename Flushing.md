@@ -1,6 +1,6 @@
 `rolog` has built-in support for log targets that flush messages in groups. For example, this is necessary to optimize the number of web requests when sending log records to a web api, or enabling bulk-inserts inside a database, instead of contacting external services for each log record.
 
-`FlushLogTarget` is an abstract class, derived from `LogTarget`, implementing methods to handle groups of records and errors in case of failures.
+`FlushLogTarget` is an abstract class, derived from `LogTarget`, implementing methods to handle groups of records and failures.
 
 Below is an example of flush target class that sends log records to some web api, in groups of `500`:
 
