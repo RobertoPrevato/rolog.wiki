@@ -46,3 +46,40 @@ async def test_logger_factory_minimum_level():
     assert 'Oh, no!' == test_target_1.records[1].message
     assert 'Oh, no!' == test_target_2.records[0].message
 ```
+
+## Including extra arguments in log records
+```python
+@pytest.mark.asyncio
+async def test_records_support_extra_arguments():
+    factory = LoggerFactory()
+    test_target = InMemoryTarget()
+    factory.add_target(test_target)
+    logger = factory.get_logger(__name__)
+
+    assert logger is not None
+
+    await logger.info('Hello, World', 'One', 'Two', 'Three')
+
+    record = test_target.records[0]  # type: LogRecord
+    assert ('One', 'Two', 'Three') == record.args
+```
+
+## Including extra data in log records
+```python
+@pytest.mark.asyncio
+async def test_records_support_extra_data():
+    factory = LoggerFactory()
+    test_target = InMemoryTarget()
+    factory.add_target(test_target)
+    logger = factory.get_logger(__name__)
+
+    assert logger is not None
+
+    await logger.info('Hello, World', id=2016, name='Tyberiusz')
+
+    record = test_target.records[0]  # type: LogRecord
+    assert {
+        'id': 2016,
+        'name': 'Tyberiusz'
+    } == record.data
+```
