@@ -15,7 +15,7 @@ class InMemoryTarget(LogTarget):
 ```
 
 ## Defining a FlushLogTarget
-A flush log target is a kind of `LogTarget`, with methods to handle logging of group of records, with automatic retries and progressive delays in case of failure. For example, this class should be used when log records need to be sent to an external web api (such as `Azure Application Insights` or `Datadog`), or to a database of choice. In such cases, it wouldn't make sense to make a shot for every single log record.
+A flush log target is a kind of `LogTarget`, with methods to handle logging of group of records, with automatic retries and progressive delays in case of failure. For example, this class should be used when log records need to be sent to an external web api (such as `Azure Application Insights` or `DataDog`), or to a database of choice. In such cases, it wouldn't make sense to make a shot for every single log record.
 
 ```python
 from typing import List
