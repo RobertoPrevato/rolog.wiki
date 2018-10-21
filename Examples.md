@@ -14,6 +14,36 @@ class InMemoryTarget(LogTarget):
         self.records.append(record)
 ```
 
+## Defining a FlushLogTarget
+A flush log target is a kind of `LogTarget`, with methods to handle logging of group of records, with automatic retries and progressive delays in case of failure. For example, this class should be used when log records need to be sent to an external web api (such as `Azure Application Insights` or `Datadog`), or to a database of choice. In such cases, it wouldn't make sense to make a shot for every single log record.
+
+```python
+from typing import List
+from rolog import FlushLogTarget, LogRecord
+
+
+class SomeLogApiFlushLogTarget(FlushLogTarget):
+
+    def __init__(self, http_client):
+        super().__init__()
+        self.http_client = http_client
+
+    async def log_records(self, records: List[LogRecord]):
+        # NB: implement here your own logic to make web requests to send log records
+        # to a web api, such as Azure Application Insights 
+        # (see for example https://pypi.org/project/asynapplicationinsights/)
+        pass
+```
+The behavior of a `FlushLogTarget` can be controlled using the constructor parameters described in the table below.
+
+|       Parameter       |           Type            |                                             Description                                             |
+| --------------------- | ------------------------- | --------------------------------------------------------------------------------------------------- |
+| **max_size**          | int, _default 500_        | The number of log records to store in memory, before flushing and calling `log_records` method.     |
+| **max_retries**       | int, _default 3_          | The number of max retries, when a call to `log_records` fails.                                      |
+| **retry_delay**       | float, _default 0.6_      | The number of seconds before a retry, when an attempt to send records to desired destination fails. |
+| **progressive_delay** | bool, _default True_      | Whether to increase the `retry_delay`, multiplying it by the attempt number.                        |
+| **fallback_target**   | LogTarget, _default None_ | A fallback target to use when calls to `log_records` fails more than `max_retries` times.           |
+
 ## Registering multiple targets
 This example shows how to register multiple targets in a `LoggerFactory`, with different minimum log level.
 
