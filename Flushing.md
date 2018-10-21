@@ -29,6 +29,14 @@ finally falling back to a configurable target if logging always failed. Warning 
 
 These parameters are configurable using constructor parameters `fallback_target`, `max_size`, `retry_delay`, `progressive_delay`.
 
+|       Parameter       |           Type            |                                             Description                                             |
+| --------------------- | ------------------------- | --------------------------------------------------------------------------------------------------- |
+| **max_size**          | int, _default 500_        | The number of log records to store in memory, before flushing and calling `log_records` method.     |
+| **max_retries**       | int, _default 3_          | The number of max retries, when a call to `log_records` fails.                                      |
+| **retry_delay**       | float, _default 0.6_      | The number of seconds before a retry, when an attempt to send records to desired destination fails. |
+| **progressive_delay** | bool, _default True_      | Whether to increase the `retry_delay`, multiplying it by the attempt number.                        |
+| **fallback_target**   | LogTarget, _default None_ | A fallback target to use when calls to `log_records` fails more than `max_retries` times.           |
+
 ```python
 class FlushLogTarget(LogTarget, ABC):
     """Base class for flushing log targets: targets that send the log records
