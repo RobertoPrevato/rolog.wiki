@@ -1,3 +1,5 @@
+`rolog` is a logging API using async/await for log methods. In other words, an async friendly logging abstraction layer.
+
 **Features:**
 * logging classes using `async/await` for logs
 * handling of six logging levels, like in built-in logging module
