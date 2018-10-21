@@ -33,7 +33,6 @@ async def example():
     try:
         1 / 0
     except Exception as ex:
-        # passing exception
         await logger.exception('Oh, no!')
 
     with open(name + '.log', mode='rt', encoding='utf8') as file_log:
